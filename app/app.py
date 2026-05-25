@@ -7,9 +7,17 @@ from sklearn.datasets import load_breast_cancer
 # LOAD MODEL AND SCALER
 # ============================
 
-model = joblib.load("random_forest_model.pkl")
+import os
 
-scaler = joblib.load("scaler.pkl")
+BASE_DIR = os.path.dirname(__file__)
+
+model_path = os.path.join(BASE_DIR, "random_forest_model.pkl")
+
+scaler_path = os.path.join(BASE_DIR, "scaler.pkl")
+
+model = joblib.load(model_path)
+
+scaler = joblib.load(scaler_path)
 
 data = load_breast_cancer()
 
